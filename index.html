@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You My Love</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #7b2cbf, #9d4edd, #c77dff);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: #fff;
+      color: #5a189a;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .login-container input {
+      padding: 10px;
+      border: 1px solid #9d4edd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .login-container button {
+      padding: 10px 20px;
+      border: none;
+      background: #7b2cbf;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background: #5a189a;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3c096c;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .content {
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    .flower {
+      width: 150px;
+      margin: 20px 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Password Box -->
+  <div class="login-container" id="loginBox">
+    <h2>Enter the secret code</h2>
+    <input type="password" id="password" placeholder="Our special word...">
+    <button onclick="checkPassword()">Enter</button>
+  </div>
+
+  <!-- Step 1: Message -->
+  <div class="content hidden" id="step1">
+    <h1>Hi lovey 💜</h1>
+    <p>
+      hi lovey i know lately its been hard for both of us pero u still choose me always :<br><br>
+      thank you for never giving up on us kahit na may mga times na parang ang bigat at ang hirap. i know i’m not perfect and i make mistakes, but you still choose to stay, to understand, and to love me. that means so much to me more than i can ever put into words.<br><br>
+      ikaw yung safe place ko, the one i want to run to no matter what happens. kahit anong hirap, kahit ilang tampuhan, ikaw at ikaw pa rin yung pipiliin ko. i promise to love you through the hard days, celebrate with you on the good days, and hold on to you every single day in between.<br><br>
+      mahal na mahal kita, always and forever. 💕
+    </p>
+    <button onclick="nextStep(2)">Next ➡️</button>
+  </div>
+
+  <!-- Step 2: Notes -->
+  <div class="content hidden" id="step2">
+    <h2>Notes for You 💌</h2>
+    <ul>
+      <li>take care always sa work galingan mo :></li>
+      <li>eat on time kahit not on time basta pakabusog lagi</li>
+      <li>you're mine &lt;3</li>
+    </ul>
+    <button onclick="nextStep(3)">Next ➡️</button>
+  </div>
+
+  <!-- Step 3: Flower -->
+  <div class="content hidden" id="step3">
+    <h2>Your Flower 🌸</h2>
+    <img src="assets/daisy.png" alt="Daisy" class="flower">
+    <button onclick="nextStep(4)">Next ➡️</button>
+  </div>
+
+  <!-- Step 4: Song -->
+  <div class="content hidden" id="step4">
+    <h2>Our Song 🎶</h2>
+    <audio controls>
+      <source src="assets/song.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <p>💜 Always for you 💜</p>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById("password").value;
+      if (pass === "luvleyfey") {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("step1").classList.remove("hidden");
+      } else {
+        alert("Wrong code! Try again 💜");
+      }
+    }
+
+    function nextStep(step) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("step" + i).classList.add("hidden");
+      }
+      document.getElementById("step" + step).classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
